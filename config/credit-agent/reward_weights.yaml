@@ -1,0 +1,34 @@
+# Credit deal evaluation agent — composite reward weights
+# See docs/credit-agent-eval-rl-spec.md §8 and §17.1
+
+reward_weights:
+  w_dec: 0.30   # Decision correctness
+  w_rat: 0.25   # Rationale rubric score
+  w_grd: 0.25   # Grounding fidelity
+  w_ext: 0.10   # Structured field extraction
+  w_proc: 0.10  # Process / tool quality
+  w_cost: 0.05  # Tool/API cost penalty
+  w_lat: 0.03   # Latency penalty
+  w_hall: 0.15  # Hallucination penalty multiplier
+
+baselines:
+  cost_usd: 1.00
+  latency_seconds: 120
+
+escalation_bonus:
+  correct_escalation: 0.10
+  caught_missing_docs: 0.05
+  max_total_bonus: 0.10
+
+delayed_outcome:
+  alpha: 0.70  # Weight on immediate R_final vs R_outcome when available
+
+tool_step_reward:
+  step_cost: 0.02
+  info_gain_weight: 0.10
+  necessary_tool_bonus: 0.20
+  duplicate_call_penalty: 0.15
+
+reward_clamp:
+  min: -1.0
+  max: 1.0
