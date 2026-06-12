@@ -1,0 +1,28 @@
+# Credit deal evaluation agent — auto-check routing thresholds
+# See docs/credit-agent-eval-rl-spec.md §9.5 and §17.2
+
+routing:
+  hallucination_rate_max: 0.10
+  support_rate_min: 0.80
+  evidence_coverage_min: 0.75
+  ingestion_score_min: 0.70
+  high_confidence_approve_threshold: 0.80
+  quote_overlap_min: 0.60
+  nli_support_min: 0.75
+
+human_sample_rate:
+  bootstrap: 1.00
+  steady_state_approve: 0.20
+  steady_state_escalate: 0.50
+  steady_state_reject: 0.20
+
+regression_gates:
+  accuracy_drop_max: 0.03
+  escalation_recall_drop_max: 0.05
+  hallucination_rate_increase_max: 0.02
+  support_rate_drop_max: 0.05
+  p95_latency_multiplier_max: 1.25
+
+drift_response:
+  alert_on_fn_dangerous: true
+  full_review_duration_hours: 48

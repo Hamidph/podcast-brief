@@ -1,0 +1,79 @@
+# Credit deal evaluation agent — human + auto rubric configuration
+# See docs/credit-agent-eval-rl-spec.md §7 and §17.3
+
+composite_weights:
+  s_dec: 0.30
+  s_rat: 0.25
+  s_grd: 0.25
+  s_ext: 0.10
+  s_proc: 0.10
+
+decision_scoring:
+  exact_match: 1.0
+  acceptable_alternative: 0.7
+  wrong_direction_soft: 0.3
+  wrong_material: 0.0
+  confidence_penalty_cap: 0.30
+  confidence_penalty_multiplier: 0.30
+
+acceptable_alternative_pairs:
+  - [escalate, insufficient_information]
+  - [insufficient_information, escalate]
+
+rationale_dimensions:
+  completeness:
+    weight: 0.25
+    scale_min: 0
+    scale_max: 4
+  faithfulness:
+    weight: 0.25
+    scale_min: 0
+    scale_max: 4
+  actionability:
+    weight: 0.25
+    scale_min: 0
+    scale_max: 4
+  specificity:
+    weight: 0.25
+    scale_min: 0
+    scale_max: 4
+
+grounding_components:
+  evidence_presence: 0.30
+  source_validity: 0.25
+  quote_alignment: 0.25
+  no_phantom_sources: 0.20
+
+process_components:
+  necessary_tools_called: 0.40
+  no_redundant_calls: 0.30
+  latency_within_sla: 0.15
+  self_correction_bonus: 0.15
+
+ingestion_quality:
+  full_success: 1.0
+  partial_ocr: 0.7
+  attachment_failure: 0.3
+  unparseable: 0.0
+
+extraction:
+  numeric_tolerance_percent: 1.0
+
+human_review_issue_types:
+  - unsupported
+  - wrong_source
+  - missing_evidence
+  - phantom_source
+  - ignored_contradiction
+  - stale_message
+  - missing_risk
+  - hallucinated_field
+
+golden_set_composition:
+  clear_approve: 0.20
+  clear_reject: 0.20
+  escalate_missing_info: 0.30
+  ambiguous_edge: 0.20
+  attachment_heavy: 0.10
+  minimum_ci_cases: 100
+  minimum_training_cases: 500
